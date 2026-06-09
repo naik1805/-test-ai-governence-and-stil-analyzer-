@@ -1,0 +1,169 @@
+STIL 1.0;
+
+// =================================================================
+// Semiconductor AI / STIL File Analysis - Production EDT Sample
+// Title: Silicon Architecture Metrics Reference
+// Total Patterns: 29625
+// Test Type: EDT / Production SCAN
+// Compression: Tessent EDT Logic Enabled (23 Channels)
+// Clock Domain: clk (100MHz)
+// Access Method: EDT Pin Multiplexing
+// =================================================================
+
+Header {
+    Title "Tessent Shell Generated STIL Scan Patterns";
+    Date "Tue Jun 09 11:25:15 2026";
+    Source "Mentor Graphics Tessent Shell v2024.2";
+    History {
+        Ann { "ATPG Run: 29625 Patterns Generated" }
+        Ann { "Coverage: Stuck-at 99.78%" }
+    }
+}
+
+Signals {
+    "clk" In;
+    "TCK" In;
+    "TMS" In;
+    "TDI" In;
+    "TDO" Out;
+    "edt_channels_in[0]" In;
+    "edt_channels_in[1]" In;
+    "edt_channels_in[2]" In;
+    "edt_channels_in[3]" In;
+    "edt_channels_in[4]" In;
+    "edt_channels_out[0]" Out;
+    "edt_channels_out[1]" Out;
+    "edt_channels_out[2]" Out;
+    "edt_channels_out[3]" Out;
+    "edt_channels_out[4]" Out;
+    "test_mode" In;
+    "reset_n" In;
+}
+
+ScanStructures {
+    ScanChain "chain_0" {
+        ScanLength 234;
+        ScanIn "edt_channels_in[0]";
+        ScanOut "edt_channels_out[0]";
+    }
+    ScanChain "chain_1" {
+        ScanLength 234;
+        ScanIn "edt_channels_in[1]";
+        ScanOut "edt_channels_out[1]";
+    }
+    ScanChain "chain_2" {
+        ScanLength 234;
+        ScanIn "edt_channels_in[2]";
+        ScanOut "edt_channels_out[2]";
+    }
+    ScanChain "chain_3" {
+        ScanLength 234;
+        ScanIn "edt_channels_in[3]";
+        ScanOut "edt_channels_out[3]";
+    }
+    ScanChain "chain_4" {
+        ScanLength 234;
+        ScanIn "edt_channels_in[4]";
+        ScanOut "edt_channels_out[4]";
+    }
+    ScanChain "chain_5" {
+        ScanLength 234;
+        ScanIn "edt_channels_in[0]";
+        ScanOut "edt_channels_out[0]";
+    }
+    ScanChain "chain_6" {
+        ScanLength 234;
+        ScanIn "edt_channels_in[1]";
+        ScanOut "edt_channels_out[1]";
+    }
+    ScanChain "chain_7" {
+        ScanLength 234;
+        ScanIn "edt_channels_in[2]";
+        ScanOut "edt_channels_out[2]";
+    }
+    ScanChain "chain_8" {
+        ScanLength 234;
+        ScanIn "edt_channels_in[3]";
+        ScanOut "edt_channels_out[3]";
+    }
+    ScanChain "chain_9" {
+        ScanLength 234;
+        ScanIn "edt_channels_in[4]";
+        ScanOut "edt_channels_out[4]";
+    }
+    ScanChain "chain_10" {
+        ScanLength 234;
+        ScanIn "edt_channels_in[0]";
+        ScanOut "edt_channels_out[0]";
+    }
+    ScanChain "chain_11" {
+        ScanLength 234;
+        ScanIn "edt_channels_in[1]";
+        ScanOut "edt_channels_out[1]";
+    }
+    ScanChain "chain_12" {
+        ScanLength 234;
+        ScanIn "edt_channels_in[2]";
+        ScanOut "edt_channels_out[2]";
+    }
+    ScanChain "chain_13" {
+        ScanLength 234;
+        ScanIn "edt_channels_in[3]";
+        ScanOut "edt_channels_out[3]";
+    }
+    ScanChain "chain_14" {
+        ScanLength 234;
+        ScanIn "edt_channels_in[4]";
+        ScanOut "edt_channels_out[4]";
+    }
+    ScanChain "chain_15" {
+        ScanLength 234;
+        ScanIn "edt_channels_in[0]";
+        ScanOut "edt_channels_out[0]";
+    }
+    ScanChain "chain_16" {
+        ScanLength 234;
+        ScanIn "edt_channels_in[1]";
+        ScanOut "edt_channels_out[1]";
+    }
+    ScanChain "chain_17" {
+        ScanLength 234;
+        ScanIn "edt_channels_in[2]";
+        ScanOut "edt_channels_out[2]";
+    }
+    ScanChain "chain_18" {
+        ScanLength 234;
+        ScanIn "edt_channels_in[3]";
+        ScanOut "edt_channels_out[3]";
+    }
+    ScanChain "chain_19" {
+        ScanLength 234;
+        ScanIn "edt_channels_in[4]";
+        ScanOut "edt_channels_out[4]";
+    }
+    ScanChain "chain_20" {
+        ScanLength 234;
+        ScanIn "edt_channels_in[0]";
+        ScanOut "edt_channels_out[0]";
+    }
+    ScanChain "chain_21" {
+        ScanLength 234;
+        ScanIn "edt_channels_in[1]";
+        ScanOut "edt_channels_out[1]";
+    }
+    ScanChain "chain_22" {
+        ScanLength 234;
+        ScanIn "edt_channels_in[2]";
+        ScanOut "edt_channels_out[2]";
+    }
+}
+
+PatternBurst "edt_burst" {
+    PatList { "edt_patterns" }
+}
+
+Pattern "edt_patterns" {
+    W "default_timing";
+    "pattern_0": V { clk=0; }
+    "pattern_29624": V { clk=1; }
+}

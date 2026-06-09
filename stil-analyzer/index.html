@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Semiconductor AI / STIL Scan Test & Architecture Analyzer</title>
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <nav class="top-nav">
+    <div class="nav-items">
+      <button class="nav-item">SUMMARY</button>
+      <button class="nav-item active">INTELLIGENCE</button>
+      <button class="nav-item">IN DEPTH</button>
+    </div>
+  </nav>
+
+  <div class="app-container">
+    <!-- Dashboard Content Grid -->
+    <div class="dashboard-grid">
+      
+      <!-- Left Column: Sidebar Metrics and Controller -->
+      <aside class="left-column" style="display: flex; flex-direction: column; gap: 1.5rem;">
+        
+        <!-- Silicon Architecture Metrics Card -->
+        <section class="sidebar-panel">
+          <h2 class="sidebar-header">
+            <svg style="width:14px; height:14px; fill:currentColor; vertical-align:middle; margin-bottom:2px;" viewBox="0 0 24 24">
+              <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v-2H7v-2h7v-2H7V7h7v10zm3-10h-2v2h2V7zm0 4h-2v2h2v-2zm0 4h-2v2h2v-2z"/>
+            </svg>
+            Silicon Architecture Metrics
+          </h2>
+          
+          <div class="metrics-list">
+            <!-- Patterns -->
+            <div class="metric-row">
+              <div class="metric-left">
+                <div class="metric-icon-box cyan">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="var(--neon-cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22c5.523 0 10-1.79 10-4V6c0-2.21-4.477-4-10-4S2 3.79 2 6v12c0 2.21 4.477 4 10 4z"/>
+                    <path d="M2 12c0 2.21 4.477 4 10 4s10-1.79 10-4"/>
+                    <path d="M2 6c0 2.21 4.477 4 10 4s10-1.79 10-4"/>
+                  </svg>
+                </div>
+                <div class="metric-label">TOTAL PATTERNS</div>
+              </div>
+              <div id="val-patterns" class="metric-value">--</div>
+            </div>
+            
+            <!-- Test Type -->
+            <div class="metric-row">
+              <div class="metric-left">
+                <div class="metric-icon-box blue">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                    <line x1="8" y1="21" x2="16" y2="21"/>
+                    <line x1="12" y1="17" x2="12" y2="21"/>
+                  </svg>
+                </div>
+                <div class="metric-label">TEST TYPE</div>
+              </div>
+              <div id="val-test-type" class="metric-value" style="font-size:0.75rem;">--</div>
+            </div>
+            
+            <!-- Chains -->
+            <div class="metric-row">
+              <div class="metric-left">
+                <div class="metric-icon-box purple">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="var(--neon-purple)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                  </svg>
+                </div>
+                <div class="metric-label">TOTAL SCAN CHAINS</div>
+              </div>
+              <div id="val-chains" class="metric-value">--</div>
+            </div>
+            
+            <!-- Scan Length -->
+            <div class="metric-row">
+              <div class="metric-left">
+                <div class="metric-icon-box green">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="var(--neon-green)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="6" width="18" height="12" rx="2"/>
+                    <line x1="8" y1="6" x2="8" y2="10"/>
+                    <line x1="12" y1="6" x2="12" y2="12"/>
+                    <line x1="16" y1="6" x2="16" y2="10"/>
+                  </svg>
+                </div>
+                <div class="metric-label">SCAN LENGTH (AVG)</div>
+              </div>
+              <div id="val-length" class="metric-value">--</div>
+            </div>
+            
+            <!-- FFs -->
+            <div class="metric-row">
+              <div class="metric-left">
+                <div class="metric-icon-box orange">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="var(--neon-amber)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="4" y="4" width="16" height="16" rx="2"/>
+                    <rect x="9" y="9" width="6" height="6"/>
+                    <line x1="9" y1="1" x2="9" y2="4"/>
+                    <line x1="15" y1="1" x2="15" y2="4"/>
+                    <line x1="9" y1="20" x2="9" y2="23"/>
+                    <line x1="15" y1="20" x2="15" y2="23"/>
+                    <line x1="20" y1="9" x2="23" y2="9"/>
+                    <line x1="20" y1="15" x2="23" y2="15"/>
+                    <line x1="1" y1="9" x2="4" y2="9"/>
+                    <line x1="1" y1="15" x2="4" y2="15"/>
+                  </svg>
+                </div>
+                <div class="metric-label">TOTAL SCAN FFS</div>
+              </div>
+              <div id="val-ffs" class="metric-value">--</div>
+            </div>
+            
+            <!-- Series Connected -->
+            <div class="metric-row">
+              <div class="metric-left">
+                <div class="metric-icon-box amber">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="var(--neon-amber)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                  </svg>
+                </div>
+                <div class="metric-label">SERIES CONNECTED</div>
+              </div>
+              <div id="val-series" class="metric-value">--</div>
+            </div>
+            
+            <!-- Parallel Connected -->
+            <div class="metric-row">
+              <div class="metric-left">
+                <div class="metric-icon-box cyan">
+                  <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="var(--neon-cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="6" y1="3" x2="6" y2="21"/>
+                    <line x1="18" y1="3" x2="18" y2="21"/>
+                    <line x1="12" y1="8" x2="12" y2="16"/>
+                    <polyline points="9 11 12 8 15 11"/>
+                    <polyline points="9 13 12 16 15 13"/>
+                  </svg>
+                </div>
+                <div class="metric-label">PARALLEL CONNECTED</div>
+              </div>
+              <div id="val-parallel" class="metric-value">--</div>
+            </div>
+          </div>
+          
+          <!-- STIL File selector -->
+          <div class="sidebar-control-card">
+            <div class="form-group">
+              <label class="form-label" for="sample-select">Load Standard Scan STIL</label>
+              <select id="sample-select" class="select-input">
+                <option value="sample_edt.stil" selected>Sample 1: EDT Production Scan (23 Chains, 5,382 FFs)</option>
+                <option value="sample_full.stil">Sample 2: Direct Full Scan (3 Chains, 150 FFs)</option>
+                <option value="sample_jtag.stil">Sample 3: JTAG TAP & BIST Scan (8 Chains, 128 FFs)</option>
+                <option value="sample_unquoted.stil">Sample 4: Unquoted Custom STIL (2 Chains, 30 FFs)</option>
+                <option value="custom">-- Upload / Paste Custom STIL --</option>
+              </select>
+            </div>
+            
+            <!-- Drag & Drop Upload Zone -->
+            <div class="form-group" id="upload-group" style="display: none;">
+              <label class="form-label">Upload STIL File</label>
+              <div id="drop-zone" class="upload-zone">
+                <div class="upload-icon">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="var(--neon-cyan)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: inline-block; margin-bottom: 4px;">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                    <polyline points="17 8 12 3 7 8"/>
+                    <line x1="12" y1="3" x2="12" y2="15"/>
+                  </svg>
+                </div>
+                <div class="upload-text">Drag & drop STIL file or <span>browse</span></div>
+                <input type="file" id="file-input" style="display: none;" accept=".stil,.txt">
+              </div>
+            </div>
+            
+            <!-- Paste STIL Textarea -->
+            <div class="form-group" id="paste-group" style="display: none;">
+              <label class="form-label" for="paste-input">Paste STIL Content</label>
+              <textarea id="paste-input" class="textarea-input" placeholder="Paste your STIL 1.0; code here..."></textarea>
+            </div>
+
+            <button id="parse-btn" class="btn-primary" style="display: none; margin-top: 0.5rem;">Parse STIL File</button>
+          </div>
+        </section>
+
+      </aside>
+      
+      <!-- Right Column: Main Dashboard View -->
+      <main class="right-panel" style="display: flex; flex-direction: column;">
+        
+        <!-- Main Panel Header Tabs -->
+        <nav class="main-tab-bar">
+          <button class="main-tab-btn active" data-tab="tab-diagram">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="7" rx="1"/>
+              <rect x="14" y="3" width="7" height="7" rx="1"/>
+              <rect x="14" y="14" width="7" height="7" rx="1"/>
+              <rect x="3" y="14" width="7" height="7" rx="1"/>
+            </svg>
+            ARCHITECTURE TOPOLOGY
+          </button>
+          <button class="main-tab-btn" data-tab="tab-layout">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="5" r="3"/>
+              <circle cx="5" cy="19" r="3"/>
+              <circle cx="19" cy="19" r="3"/>
+              <line x1="12" y1="8" x2="6.5" y2="16.5"/>
+              <line x1="12" y1="8" x2="17.5" y2="16.5"/>
+            </svg>
+            FF CHAIN SCHEMATIC
+          </button>
+          <button class="main-tab-btn" data-tab="tab-simulator">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+            </svg>
+            FAULT INJECTION
+          </button>
+          <button class="main-tab-btn" data-tab="tab-terminal">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="4 17 10 11 4 5"/>
+              <line x1="12" y1="19" x2="20" y2="19"/>
+            </svg>
+            TESTER FAIL LOG
+          </button>
+          <button class="main-tab-btn" data-tab="tab-heatmap">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="10"/>
+              <circle cx="12" cy="12" r="6"/>
+              <circle cx="12" cy="12" r="2"/>
+            </svg>
+            FAULT HEAT MAP
+          </button>
+          <button class="main-tab-btn" data-tab="tab-governance">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <circle cx="12" cy="11" r="3"/>
+              <path d="M12 14c-2.5 0-4.5 1.5-4.5 3.5v.5h9v-.5c0-2-2-3.5-4.5-3.5z"/>
+            </svg>
+            AI GOVERNANCE
+          </button>
+        </nav>
+
+        <!-- Tab contents container -->
+        <section class="main-panel">
+          
+          <!-- Content Header Block -->
+          <header class="panel-header">
+            <div class="panel-header-left">
+              <div class="panel-header-icon">
+                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display: block;">
+                  <rect x="3" y="3" width="7" height="7" rx="1"/>
+                  <rect x="14" y="3" width="7" height="7" rx="1"/>
+                  <rect x="14" y="14" width="7" height="7" rx="1"/>
+                  <rect x="3" y="14" width="7" height="7" rx="1"/>
+                </svg>
+              </div>
+              <div>
+                <h3 id="panel-main-title" class="panel-header-title">Hardware Architecture Topology</h3>
+                <div id="panel-main-subtitle" class="panel-header-subtitle">NO DIAGNOSTIC POSSIBLE. UPLOAD LOG.</div>
+              </div>
+            </div>
+            <div id="panel-main-info" class="panel-header-right">CLICK A CHANNEL TO EXPLORE CONNECTIVITY</div>
+          </header>
+
+          <!-- Tab 1: Architecture Topology Diagram -->
+          <div id="tab-diagram" class="tab-content active">
+            <div class="topology-scroll-container">
+              <svg id="architecture-svg" class="architecture-svg" viewBox="0 0 1000 900">
+                <!-- SVG topology will be dynamically drawn here -->
+              </svg>
+            </div>
+          </div>
+
+          <!-- Tab 2: FF Chain Schematic (Layout) -->
+          <div id="tab-layout" class="tab-content">
+            <div style="margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center;">
+              <p style="font-size: 0.82rem; color: var(--text-secondary);">
+                Physical layout grid showing scan cells. Hover to inspect cell node names. Click a cell to select it for fault injection.
+              </p>
+              <button id="clear-layout-faults" class="btn-secondary">Clear All Faults</button>
+            </div>
+            <div id="chain-layout-view" class="layout-container">
+              <!-- Physical layout cells -->
+            </div>
+            <div class="heatmap-legend" style="margin-top: 1rem;">
+              <div class="legend-item">
+                <div class="legend-color" style="background-color: rgba(0, 245, 212, 0.15); border: 1px solid var(--neon-green)"></div>
+                <span>Healthy Scan Cell</span>
+              </div>
+              <div class="legend-item">
+                <div class="legend-color" style="background: rgba(255, 159, 28, 0.5); border: 1px solid var(--neon-amber)"></div>
+                <span>Stuck-At-0 Fault</span>
+              </div>
+              <div class="legend-item">
+                <div class="legend-color" style="background: rgba(255, 0, 127, 0.6); border: 1px solid var(--neon-red)"></div>
+                <span>Stuck-At-1 Fault</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 3: Fault Injection (Simulator) -->
+          <div id="tab-simulator" class="tab-content">
+            <div class="simulator-panel">
+              <div class="simulator-controls">
+                <h4 style="font-family:var(--font-heading); font-size:0.85rem; color:#fff; margin-bottom:0.75rem; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:0.25rem;">Fault Control</h4>
+                
+                <div class="form-group">
+                  <label class="form-label">Scan Chain</label>
+                  <select id="sim-chain-select" class="select-input"></select>
+                </div>
+                
+                <div class="form-group">
+                  <label class="form-label">Cell Index</label>
+                  <select id="sim-cell-select" class="select-input"></select>
+                </div>
+                
+                <div class="form-group">
+                  <label class="form-label">Fault Type</label>
+                  <select id="sim-fault-type" class="select-input">
+                    <option value="none">No Fault</option>
+                    <option value="SA0">Stuck-At-0</option>
+                    <option value="SA1">Stuck-At-1</option>
+                  </select>
+                </div>
+
+                <div style="display:flex; gap:0.5rem; margin-top:0.5rem;">
+                  <button id="inject-fault-btn" class="btn-primary" style="flex:2;">Inject Fault</button>
+                  <button id="clear-fault-btn" class="btn-secondary" style="flex:1;">Clear</button>
+                </div>
+
+                <h4 style="font-family:var(--font-heading); font-size:0.85rem; color:#fff; margin-top:1.25rem; margin-bottom:0.75rem; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:0.25rem;">Patterns</h4>
+
+                <div class="form-group">
+                  <label class="form-label">Pattern Selection</label>
+                  <select id="sim-pattern-select" class="select-input"></select>
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label">Shift Speed</label>
+                  <select id="sim-speed-select" class="select-input">
+                    <option value="15">Fast (15ms)</option>
+                    <option value="50" selected>Normal (50ms)</option>
+                    <option value="150">Slow-Motion (150ms)</option>
+                  </select>
+                </div>
+
+                <button id="run-sim-btn" class="btn-primary" style="background: linear-gradient(135deg, var(--neon-green), var(--neon-cyan)); color:#000;">
+                  ▶ Run Test Simulation
+                </button>
+              </div>
+
+              <div class="sim-output-container">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+                  <h4 style="font-family:var(--font-heading); font-size:0.85rem; color:var(--neon-cyan);">Simulation Console</h4>
+                  <button id="clear-console-btn" class="btn-secondary" style="font-size:0.7rem; padding:0.2rem 0.4rem;">Clear Logs</button>
+                </div>
+                <div id="sim-console" class="sim-console">
+                  <div class="sim-console-line info">[SYS] Simulator ready. Select a cell to inject faults...</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 4: Tester Fail Log Terminal -->
+          <div id="tab-terminal" class="tab-content">
+            <div style="margin-bottom:1rem; display:flex; justify-content:space-between; align-items:center;">
+              <p style="font-size:0.82rem; color:var(--text-secondary);">
+                Automatic Test Equipment (ATE) failure log generated from simulation errors. Compatible with IEEE 1450 logs.
+              </p>
+              <button id="generate-fail-log-btn" class="btn-primary" style="width:auto; padding:0.4rem 1rem;">Generate Tester Fail Log</button>
+            </div>
+            
+            <div class="terminal-container">
+              <div class="terminal-header">
+                <div class="terminal-dots">
+                  <div class="terminal-dot dot-red"></div>
+                  <div class="terminal-dot dot-yellow"></div>
+                  <div class="terminal-dot dot-green"></div>
+                </div>
+                <span>ATE_DIAGNOSTICS - stil_failures.log</span>
+              </div>
+              <div id="terminal-body" class="terminal-body">
+                <div style="color:var(--text-muted)">// Run simulation or select fault to generate failure logs...</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 5: Heat Map -->
+          <div id="tab-heatmap" class="tab-content">
+            <div style="margin-bottom:1rem;">
+              <p style="font-size:0.82rem; color:var(--text-secondary);">
+                Highlights scan cells based on failure frequency during pattern injection cycles.
+              </p>
+            </div>
+            <div id="heatmap-view" class="layout-container">
+              <!-- Heatmap cells -->
+            </div>
+            <div class="heatmap-legend" style="margin-top: 1rem;">
+              <span style="font-size:0.75rem;">0% Failures</span>
+              <div style="display:flex; gap:2px;">
+                <div style="background-color:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.08); width:20px; height:12px;"></div>
+                <div style="background-color:rgba(255,159,28,0.2); width:20px; height:12px;"></div>
+                <div style="background-color:rgba(255,159,28,0.5); width:20px; height:12px;"></div>
+                <div style="background-color:rgba(255,0,127,0.5); width:20px; height:12px;"></div>
+                <div style="background-color:rgba(255,0,127,1); width:20px; height:12px; box-shadow:0 0 5px var(--neon-red);"></div>
+              </div>
+              <span style="font-size:0.75rem; color:var(--neon-red); font-weight:600;">100% Fail Rate</span>
+            </div>
+          </div>
+
+          <!-- Tab 6: AI Governance -->
+          <div id="tab-governance" class="tab-content">
+            <div style="margin-bottom:1rem; display:flex; justify-content:space-between; align-items:center;">
+              <p style="font-size:0.82rem; color:var(--text-secondary);">
+                Active code governance and audit trail. Updates automatically in real-time based on the local system editor session and Git repositories.
+              </p>
+              <button id="refresh-gov-btn" class="btn-secondary">⟳ Refresh Governance</button>
+            </div>
+            
+            <div class="governance-panel" style="display:grid; grid-template-columns: 1fr 1fr; gap:1.5rem; margin-bottom:1.5rem;">
+              <div class="gov-card" style="background:rgba(0,0,0,0.15); border:1px solid var(--border-color); border-radius:6px; padding:1rem;">
+                <h4 style="color:var(--neon-cyan); font-family:var(--font-heading); margin-bottom:0.75rem;">Active Editor Identity</h4>
+                <div style="font-size:0.8rem; display:flex; flex-direction:column; gap:0.5rem;">
+                  <div><span style="color:var(--text-secondary)">System Username:</span> <span id="gov-system-user" style="font-family:var(--font-mono); font-weight:bold; color:#fff;">Loading...</span></div>
+                  <div><span style="color:var(--text-secondary)">Git Config User:</span> <span id="gov-git-user" style="font-family:var(--font-mono); font-weight:bold; color:#fff;">Loading...</span></div>
+                  <div><span style="color:var(--text-secondary)">Last Source Edit (Workspace):</span> <span id="gov-last-edit" style="font-family:var(--font-mono); color:#fff;">Loading...</span></div>
+                </div>
+              </div>
+              <div class="gov-card" style="background:rgba(0,0,0,0.15); border:1px solid var(--border-color); border-radius:6px; padding:1rem;">
+                <h4 style="color:var(--neon-purple); font-family:var(--font-heading); margin-bottom:0.75rem;">Audit & Compliance Status</h4>
+                <div style="font-size:0.8rem; display:flex; flex-direction:column; gap:0.5rem;">
+                  <div><span style="color:var(--text-secondary)">Conversation ID:</span> <span style="font-family:var(--font-mono); color:#fff;">e5a18474-7042-41f8-8a54-1dcd526064d0</span></div>
+                  <div><span style="color:var(--text-secondary)">Audit Standard:</span> <span style="color:var(--neon-green)">IEEE-1450 STIL Provenance Compliant</span></div>
+                  <div><span style="color:var(--text-secondary)">Status:</span> <span style="background:rgba(0,245,212,0.15); border:1px solid var(--neon-green); color:var(--neon-green); padding:2px 6px; border-radius:4px; font-size:0.7rem; font-weight:bold;">SECURE & REGISTERED</span></div>
+                </div>
+              </div>
+            </div>
+
+            <h4 style="color:#fff; font-family:var(--font-heading); margin-bottom:0.75rem; border-bottom:1px solid rgba(255,255,255,0.05); padding-bottom:0.25rem;">Source Code Edit & Commit Audit Trail</h4>
+            <div class="terminal-container" style="margin-top:0.5rem;">
+              <div class="terminal-header">
+                <div class="terminal-dots">
+                  <div class="terminal-dot dot-red"></div>
+                  <div class="terminal-dot dot-yellow"></div>
+                  <div class="terminal-dot dot-green"></div>
+                </div>
+                <span>git_log_audit.log</span>
+              </div>
+              <div id="gov-terminal-body" class="terminal-body" style="height:220px; font-size:0.72rem; color:#a3b8cc; overflow-y:auto;">
+                Loading repository history...
+              </div>
+            </div>
+          </div>
+
+        </section>
+      </main>
+
+    </div>
+  </div>
+
+  <!-- Global Tooltip -->
+  <div id="tooltip" class="tooltip"></div>
+
+  <script src="index.js"></script>
+</body>
+</html>

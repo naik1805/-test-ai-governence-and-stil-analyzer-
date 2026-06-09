@@ -1,0 +1,39 @@
+STIL 1.0;
+
+// =================================================================
+// Semiconductor AI / STIL File Analysis - Unquoted Custom Sample
+// Title: Direct Full Scan (Unquoted Format)
+// Total Patterns: 12
+// Test Type: Full Scan
+// =================================================================
+
+Signals {
+    clk In;
+    scan_en In;
+    scan_in_0 In;
+    scan_in_1 In;
+    scan_out_0 Out;
+    scan_out_1 Out;
+}
+
+ScanStructures {
+    ScanChain chain_0 {
+        ScanLength 15;
+        ScanIn scan_in_0;
+        ScanOut scan_out_0;
+    }
+    ScanChain chain_1 {
+        ScanLength 15;
+        ScanIn scan_in_1;
+        ScanOut scan_out_1;
+    }
+}
+
+PatternBurst burst {
+    PatList { patterns }
+}
+
+Pattern patterns {
+    "pat_0": V { clk=0; scan_en=1; }
+    "pat_11": V { clk=1; }
+}

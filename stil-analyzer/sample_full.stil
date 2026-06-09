@@ -1,0 +1,87 @@
+STIL 1.0;
+
+// =================================================================
+// Semiconductor AI / STIL File Analysis - Sample 2
+// Title: Full Scan DFT Configuration
+// Total Patterns: 100
+// Test Type: Full Scan
+// Compression: None (Bypassed)
+// Clock Domain: sys_clk (250MHz)
+// Access Method: Direct Boundary Pins
+// =================================================================
+
+Header {
+    Title "Synopsys TestMAX DFT Generated STIL Scan Patterns";
+    Date "Mon Jun 08 14:23:11 2026";
+    Source "Synopsys TestMAX v2025.12";
+    History {
+        Ann { "ATPG Run: 100 Patterns Generated" }
+        Ann { "Coverage: Transition Fault 94.2%" }
+    }
+}
+
+Signals {
+    "sys_clk" In;
+    "scan_en" In;
+    "scan_in[0]" In;
+    "scan_in[1]" In;
+    "scan_in[2]" In;
+    "scan_out[0]" Out;
+    "scan_out[1]" Out;
+    "scan_out[2]" Out;
+    "reset" In;
+}
+
+SignalGroups {
+    "scan_in_ports" = '"scan_in[0]" + "scan_in[1]" + "scan_in[2]"';
+    "scan_out_ports" = '"scan_out[0]" + "scan_out[1]" + "scan_out[2]"';
+}
+
+Timing {
+    WaveformTable "scan_timing" {
+        Period '80ns';
+        Waveforms {
+            "sys_clk" { 0 { '0ns' D; } 1 { '30ns' U; '50ns' D; } }
+            "scan_en" { 0 { '0ns' D; } 1 { '0ns' U; } }
+            "reset" { 0 { '0ns' D; } 1 { '0ns' U; } }
+        }
+    }
+}
+
+ScanStructures {
+    ScanChain "chain_a" {
+        ScanLength 50;
+        ScanIn "scan_in[0]";
+        ScanOut "scan_out[0]";
+    }
+    ScanChain "chain_b" {
+        ScanLength 50;
+        ScanIn "scan_in[1]";
+        ScanOut "scan_out[1]";
+    }
+    ScanChain "chain_c" {
+        ScanLength 50;
+        ScanIn "scan_in[2]";
+        ScanOut "scan_out[2]";
+    }
+}
+
+PatternBurst "full_scan_burst" {
+    PatList { "full_scan_patterns" }
+}
+
+Pattern "full_scan_patterns" {
+    W "scan_timing";
+    "setup": V { "scan_en"=1; "reset"=0; }
+    
+    // Total patterns count: 100
+    // (Tester shifts 100 patterns. Only first few shown for syntax)
+    "pattern_0": V { "scan_in_ports"=000; } V { "scan_out_ports"=LLL; }
+    "pattern_1": V { "scan_in_ports"=101; } V { "scan_out_ports"=HLH; }
+    "pattern_2": V { "scan_in_ports"=110; } V { "scan_out_ports"=HHL; }
+    "pattern_3": V { "scan_in_ports"=011; } V { "scan_out_ports"=LHH; }
+    "pattern_4": V { "scan_in_ports"=111; } V { "scan_out_ports"=HHH; }
+    
+    // [Truncated patterns 5 to 99 for summary - parser reads 100 patterns annotation or count]
+    "pattern_99": V { "scan_in_ports"=100; } V { "scan_out_ports"=HLL; }
+}

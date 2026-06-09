@@ -1,0 +1,105 @@
+STIL 1.0;
+
+// =================================================================
+// Semiconductor AI / STIL File Analysis - Sample 3
+// Title: JTAG TAP / BIST Scan Configuration
+// Total Patterns: 50
+// Test Type: JTAG BIST Scan
+// Compression: Logic BIST Cores Enabled (8 Chains)
+// Clock Domain: TCK (10MHz) & bist_clk (200MHz)
+// Access Method: JTAG TAP Controller instruction register (BYPASS/INTEST)
+// =================================================================
+
+Header {
+    Title "IEEE 1149.1 TAP Controller and Logic BIST STIL Procedure";
+    Date "Wed Jun 03 09:12:45 2026";
+    Source "Standard Boundary Scan Gen v2.1";
+    History {
+        Ann { "ATPG Run: 50 BIST Verification Patterns" }
+        Ann { "BIST Run Time: 1280 cycles" }
+    }
+}
+
+Signals {
+    "TCK" In;
+    "TMS" In;
+    "TDI" In;
+    "TDO" Out;
+    "TRST_N" In;
+    "bist_clk" In;
+    "bist_en" In;
+    "bist_done" Out;
+    "bist_fail" Out;
+}
+
+Timing {
+    WaveformTable "jtag_timing" {
+        Period '100ns';
+        Waveforms {
+            "TCK" { 0 { '0ns' D; } 1 { '50ns' U; '80ns' D; } }
+            "TMS" { 0 { '0ns' D; } 1 { '0ns' U; } }
+            "TDI" { 0 { '0ns' D; } 1 { '0ns' U; } }
+            "bist_clk" { 0 { '0ns' D; } 1 { '25ns' U; '50ns' D; } }
+        }
+    }
+}
+
+ScanStructures {
+    ScanChain "bist_chain_0" {
+        ScanLength 16;
+        ScanIn "TDI";
+        ScanOut "TDO";
+    }
+    ScanChain "bist_chain_1" {
+        ScanLength 16;
+        ScanIn "TDI";
+        ScanOut "TDO";
+    }
+    ScanChain "bist_chain_2" {
+        ScanLength 16;
+        ScanIn "TDI";
+        ScanOut "TDO";
+    }
+    ScanChain "bist_chain_3" {
+        ScanLength 16;
+        ScanIn "TDI";
+        ScanOut "TDO";
+    }
+    ScanChain "bist_chain_4" {
+        ScanLength 16;
+        ScanIn "TDI";
+        ScanOut "TDO";
+    }
+    ScanChain "bist_chain_5" {
+        ScanLength 16;
+        ScanIn "TDI";
+        ScanOut "TDO";
+    }
+    ScanChain "bist_chain_6" {
+        ScanLength 16;
+        ScanIn "TDI";
+        ScanOut "TDO";
+    }
+    ScanChain "bist_chain_7" {
+        ScanLength 16;
+        ScanIn "TDI";
+        ScanOut "TDO";
+    }
+}
+
+PatternBurst "bist_burst" {
+    PatList { "bist_patterns" }
+}
+
+Pattern "bist_patterns" {
+    W "jtag_timing";
+    "setup": V { "TRST_N"=1; "bist_en"=1; }
+    
+    // Total patterns: 50
+    "pattern_0": V { "TMS"=0; "TDI"=0; } V { "TDO"=L; "bist_done"=0; }
+    "pattern_1": V { "TMS"=0; "TDI"=1; } V { "TDO"=H; }
+    "pattern_2": V { "TMS"=1; "TDI"=0; } V { "TDO"=L; }
+    
+    // [Truncated patterns 3 to 48]
+    "pattern_49": V { "TMS"=1; "TDI"=1; } V { "TDO"=H; "bist_done"=1; "bist_fail"=0; }
+}
